@@ -22,6 +22,14 @@ FRESH = {"fetched_at": (NOW - timedelta(hours=1)).isoformat()}
 
 
 class Gate(unittest.TestCase):
+    def test_shadow_files_do_not_count_as_briefs(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            for name in ["gw12.csv", "gw13.csv", "gw13_shadow.csv"]:
+                (Path(d) / name).write_text("x")
+            self.assertEqual(gate.briefed_gws(Path(d)), {12, 13})
+
     def test_skip_when_far(self):
         out = gate.decide(boot(82), FRESH, NOW, done_reviews={11}, briefed=set())
         self.assertEqual(len(out), 1)

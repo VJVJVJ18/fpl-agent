@@ -55,11 +55,18 @@ def decide(boot, meta, now, done_reviews, briefed):
     return actions
 
 
+def briefed_gws(pred_dir):
+    """Gameweeks with a logged live prediction file (gw12.csv); ignores gw12_shadow.csv and the like."""
+    if not pred_dir.exists():
+        return set()
+    return {int(p.stem[2:]) for p in pred_dir.glob("gw*.csv") if p.stem[2:].isdigit()}
+
+
 def main():
     boot = data._json(data.COLLECTOR, "bootstrap.json")
     meta = data._json(data.COLLECTOR, "meta.json")
     pred_dir = ROOT / "predictions" / data.CURRENT_SEASON
-    briefed = {int(p.stem[2:]) for p in pred_dir.glob("gw*.csv")} if pred_dir.exists() else set()
+    briefed = briefed_gws(pred_dir)
     for line in decide(boot, meta, datetime.now(timezone.utc), reviewed(), briefed):
         print(line)
 
