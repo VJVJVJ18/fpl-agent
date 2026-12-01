@@ -126,3 +126,9 @@ def review_shadow(gw, actual):
             line += " Passes the live gate: propose promotion to Vuk with these numbers (BRIEF.md section 7)."
         lines.append(line)
     return " ".join(lines)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2 or not sys.argv[1].isdigit():
+        raise SystemExit("usage: python -m fpl.review <gameweek>")
+    review(int(sys.argv[1]))
