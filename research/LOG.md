@@ -65,3 +65,31 @@ value of the end state (best no-hit plan from it), so banked transfers get credi
   (`research/out/walk_forward.parquet` is only rebuilt by `research.run`, next at GW19).
 - Verdict: REJECTED. Keep FT value 1.5 and the hit bar of 6. "Never hit" PARKED until the GW19
   referee run.
+
+## Sprint 3, 5 Dec 2026: does the minutes model over-punish an early-off start?
+
+Script: `research/sprints/s03_minutes.py`. Prompted by the GW14 update brief, where the live model cut
+Justin, Van Hecke and Tavernier to a 0.58 chance of 60 minutes after early withdrawals in GW13
+(team news called all three tactical). Next-GW "60+ minutes" predicted for every player-GW in
+2023/24 to 2025/26 with the live recency weights (0.6, 6 GWs), scoring a past start that ended
+before 60 minutes as 0 (live), 0.5, 1, or a fitted weight (0.15, fitted on 2023/24).
+
+| Period | Rule | Brier | Log loss | Case n | Case: actual 60+ | Case: predicted |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2024-26 (test) | live | 0.1644 | 0.5837 | 235 | 0.443 | 0.574 |
+| 2024-26 (test) | early start = 0.5 | 0.1662 | 0.5824 | 235 | 0.443 | 0.784 |
+| 2024-26 (test) | early start = 1 | 0.1735 | 0.6206 | 235 | 0.443 | 0.994 |
+| 2024-26 (test) | fitted 0.15 | 0.1644 | 0.5797 | 235 | 0.443 | 0.637 |
+
+Case = last game a start of under 60 minutes after four 60+ games. By season the case rate was
+0.31 / 0.48 / 0.40.
+
+- Hypothesis REJECTED. After an early-off start, only 44% played 60+ the next week; the live
+  model's 0.57 is if anything too high. Counting the start as partial evidence makes it worse.
+- Caveat: the history has no injury flags, so players who went off injured are in the sample.
+  The rate for unflagged players is higher, by an unknown amount.
+- Brief impact: the GW14 update had overridden Justin to 0.9 on team news. At 0.6, the plan
+  built on him fell 2.4 points behind; the correction swapped him for Elvedi (LEE, 60+ in each of
+  his last five games), which wins under either estimate.
+- Practice change: override a short-minutes cut only when the manager confirms the reason, and
+  prefer a nailed alternative when the decision is close.
