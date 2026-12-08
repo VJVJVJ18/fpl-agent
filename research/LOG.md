@@ -93,3 +93,24 @@ Case = last game a start of under 60 minutes after four 60+ games. By season the
   his last five games), which wins under either estimate.
 - Practice change: override a short-minutes cut only when the manager confirms the reason, and
   prefer a nailed alternative when the decision is close.
+
+## Sprint 4, 8 Dec 2026: rotation after European and cup matches (backlog item 1)
+
+Script: `research/sprints/s04_rotation.py` (data cached in `research/out/fci/`, output
+`research/out/s04_rotation.parquet`). All-competition minutes from olbauday/FPL-Core-Insights
+(2025/26 on; player IDs checked against FPL: 396 of 396 GW13 minutes match). Five new features as
+known at each gameweek's first kickoff: all-competition and non-league minutes in the last 14 days,
+matchday squads (all and non-league) in the last 14 days, and days since the last squad. Walk-forward
+v1 overlay vs overlay plus the five features (same residual LightGBM).
+
+| Period | vs live: rank IC (t) | vs v1: rank IC (t) | vs v1: top-20 pts (t) |
+| --- | --- | --- | --- |
+| 2025-26 GW6-24 (tuned) | +0.033 (5.1) | +0.002 (1.8) | -0.03 (-0.5) |
+| 2025-26 GW25-38 (untouched) | +0.039 (6.9) | -0.001 (-0.6) | -0.04 (-0.3) |
+| 2026-27 GW6-10 (untouched) | +0.047 (3.8) | -0.004 (-2.8) | -0.25 (-2.6) |
+
+- Verdict: REJECTED. The gain over the live model is v1's own; the rotation features add nothing on
+  top of it and are worse on the current season. v1 already sees league minutes over the last 1, 3
+  and 6 gameweeks and starts in the last 6, which seem to carry most of the rotation signal.
+- Caveat: only 2025/26 onward has the data, so the model learns these features from about one
+  season. Worth one re-run at season end with a full second season (backlog item 9).
