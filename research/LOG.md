@@ -114,3 +114,28 @@ v1 overlay vs overlay plus the five features (same residual LightGBM).
   and 6 gameweeks and starts in the last 6, which seem to carry most of the rotation signal.
 - Caveat: only 2025/26 onward has the data, so the model learns these features from about one
   season. Worth one re-run at season end with a full second season (backlog item 9).
+
+## Sprint 5, 16 Dec 2026: does v1 flatten the top end? (backlog item 1)
+
+Script: `research/sprints/s05_top_end.py` (output `research/out/s05_top_end.parquet`). Two new
+residual versions on v1's features: `overlay_tw` (sample weights (1 + xp)^2) and `overlay_q60`
+(quantile objective 0.6). Scored per gameweek (h=0): realized points of each model's top-1 pick
+(captain), top-3 mean, and top-20 bias (mean projection minus mean points within each model's own top 20).
+
+| Period | Model | Captain pts | vs v1 (t) | Top-20 bias | Rank IC vs v1 (t) |
+| --- | --- | --- | --- | --- | --- |
+| 2025-26 GW25-38 (untouched) | live | 7.50 | -0.71 (-0.6) | +0.61 | -0.040 (-6.8) |
+| 2025-26 GW25-38 (untouched) | v1 | 8.21 | | +0.19 | |
+| 2025-26 GW25-38 (untouched) | tail-weighted | 7.36 | -0.86 (-0.8) | +0.35 | -0.012 (-4.9) |
+| 2025-26 GW25-38 (untouched) | quantile 0.6 | 7.29 | -0.93 (-0.7) | +0.14 | -0.001 (-0.3) |
+| 2026-27 GW6-10 (untouched) | live | 8.20 | -0.20 (-1.0) | +0.13 | -0.050 (-4.3) |
+| 2026-27 GW6-10 (untouched) | v1 | 8.40 | | -0.90 | |
+| 2026-27 GW6-10 (untouched) | tail-weighted | 8.40 | 0.00 | -0.50 | -0.016 (-6.0) |
+| 2026-27 GW6-10 (untouched) | quantile 0.6 | 8.40 | 0.00 | -0.43 | -0.008 (-4.0) |
+
+- Hypothesis REJECTED. v1 does not flatten the top: its own top 20 are closer to calibrated than the
+  live model's (+0.19 against +0.61 on 2025/26 GW25-38), and its captain picks scored as well or
+  better. Both fixes lose ranking accuracy and captain points against v1.
+- Useful for the live brief: the live model overstates its own top 20 by about 0.6 points a week
+  (selection on noise). Captain choices between close options should not lean on small xP gaps.
+- Captain samples are small (19 GWs untouched); differences of under 1 point are not significant.
