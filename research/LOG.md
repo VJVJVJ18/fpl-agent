@@ -139,3 +139,28 @@ residual versions on v1's features: `overlay_tw` (sample weights (1 + xp)^2) and
 - Useful for the live brief: the live model overstates its own top 20 by about 0.6 points a week
   (selection on noise). Captain choices between close options should not lean on small xP gaps.
 - Captain samples are small (19 GWs untouched); differences of under 1 point are not significant.
+
+## Sprint 6, 23 Dec 2026: transfer flow vs FPL's own flags (backlog items 1 and 2)
+
+Script: `research/sprints/s06_flow_flags.py` (output `research/out/s06_flow_flags.csv`). First test
+with point-in-time flags: the collector's snapshots at each deadline and about 36 hours before, GW13-16.
+Players the live model rated 75%+ to play 60 minutes at brief time; outcome = 0 minutes that gameweek.
+
+| FPL flag at deadline | 5%+ of owners sold | Players | Played 0 minutes |
+| --- | --- | --- | --- |
+| none | no | 509 | 3.5% |
+| none | yes | 52 | 1.9% |
+| flagged | no | 11 | 27% |
+| flagged | yes | 11 | 100% |
+
+- Among unflagged players, selling did not predict blanks: AUC 0.41 at the deadline and 0.43 at
+  brief time (19 blanks in 561). A logistic fit gives the flag z 7.4 and the ownership fall z 1.0.
+- Item 1 (flow adds nothing once flags are known): SUPPORTED for unflagged players, which is exactly
+  who the brief's flow alarm targets. This season's alarms (Palmer, Rogers, McGinn) were about form
+  or off-field stories, and all three played.
+- Where flow did separate outcomes is among flagged players: all 11 doubtful players with heavy
+  selling missed out, against 3 of 11 without it. That is a better use of the same data.
+- Item 2 (brief time vs deadline): no signal at either time, so nothing to compare yet.
+- Verdict: PARKED with a direction. Four gameweeks is too few to change the brief (11 flagged
+  players per group). Re-run at GW19 with seven gameweeks, then propose to Vuk: drop the alarm for
+  unflagged players, and add one for flagged players who are being sold heavily.
