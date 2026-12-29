@@ -113,7 +113,7 @@ v1 overlay vs overlay plus the five features (same residual LightGBM).
   top of it and are worse on the current season. v1 already sees league minutes over the last 1, 3
   and 6 gameweeks and starts in the last 6, which seem to carry most of the rotation signal.
 - Caveat: only 2025/26 onward has the data, so the model learns these features from about one
-  season. Worth one re-run at season end with a full second season (backlog item 9).
+  season. Worth one re-run at season end with a full second season (backlog item 5).
 
 ## Sprint 5, 16 Dec 2026: does v1 flatten the top end? (backlog item 1)
 
@@ -164,3 +164,21 @@ Players the live model rated 75%+ to play 60 minutes at brief time; outcome = 0 
 - Verdict: PARKED with a direction. Four gameweeks is too few to change the brief (11 flagged
   players per group). Re-run at GW19 with seven gameweeks, then propose to Vuk: drop the alarm for
   unflagged players, and add one for flagged players who are being sold heavily.
+
+## Sprint 7, 29 Dec 2026: FPL's starting price as a prior (backlog item 1)
+
+Script: `research/sprints/s07_start_price.py` (output `research/out/s07_start_price.parquet`). New
+column `value_start` (current price minus price change since the season's first panel row: FPL's
+pre-season valuation, no crowd information). Two versions on v1's residual setup, walk-forward,
+paired against v1 per gameweek (1 GW ahead):
+
+| Period | Version | Rank IC vs v1 (t) | Won | Top-20 pts vs v1 (t) |
+| --- | --- | --- | --- | --- |
+| 2025-26 GW25-38 (untouched) | start price replaces current price | -0.0003 (-0.3) | 57% | -0.04 (-0.3) |
+| 2025-26 GW25-38 (untouched) | start price added | -0.0008 (-0.7) | 43% | +0.01 (+0.1) |
+| 2026-27 GW6-10 (untouched) | start price replaces current price | -0.0041 (-3.4) | 20% | -0.22 (-2.0) |
+| 2026-27 GW6-10 (untouched) | start price added | -0.0025 (-1.9) | 20% | -0.19 (-0.9) |
+
+- The residual IC of price seen earlier is already absorbed by v1's other features (minutes, xGI,
+  season points); the starting price adds nothing out of sample and is worse this season.
+- Verdict: REJECTED. No new shadow version.
