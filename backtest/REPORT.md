@@ -1,16 +1,16 @@
 # Backtest report
 
-Generated 2026-12-08 07:50 UTC. Every prediction uses only data from before the gameweek it predicts. Accuracy is measured on the decision pool: players who played in the previous 4 gameweeks.
+Generated 2026-12-29 07:51 UTC. Every prediction uses only data from before the gameweek it predicts. Accuracy is measured on the decision pool: players who played in the previous 4 gameweeks.
 
 ## Accuracy by period
 
 | Period | Rank corr. 1 GW | Rank corr. 6 GW | MAE 1 GW | Bias | Top-20 avg pts | GWs |
 | --- | --- | --- | --- | --- | --- | --- |
 | train (2025/26 GW6-24) | 0.503 | 0.543 | 1.87 | +0.04 | 4.33 | 19 |
-| train (2026/27 GW6-10) | 0.520 | 0.569 | 1.77 | -0.00 | 4.73 | 5 |
+| train (2026/27 GW6-13) | 0.502 | 0.572 | 1.80 | -0.01 | 4.72 | 8 |
 | valid (2025/26 GW25-38) | 0.501 | 0.555 | 1.88 | +0.06 | 4.94 | 14 |
-| holdout (2026/27 GW11-14) | 0.466 | 0.518 | 1.87 | -0.03 | 4.66 | 4 |
-| season to date (2026/27 GW6-14) | 0.496 | 0.569 | 1.81 | -0.01 | 4.70 | 9 |
+| holdout (2026/27 GW14-17) | 0.478 | 0.514 | 1.92 | -0.05 | 4.16 | 4 |
+| season to date (2026/27 GW6-17) | 0.494 | 0.572 | 1.83 | -0.02 | 4.53 | 12 |
 
 ## Against baselines (2025/26 GW6-38, one gameweek ahead)
 
@@ -71,7 +71,7 @@ Calibrated (live):
 
 ## Captaincy on Vuk's own XI (2026/27)
 
-Model's captain scored 55 points against 49 for the captain actually picked, over GW6-14 (same choice in 7 of 9 gameweeks).
+Model's captain scored 86 points against 80 for the captain actually picked, over GW6-17 (same choice in 10 of 12 gameweeks).
 
 |   gw |   model |   actual | same   |
 |-----:|--------:|---------:|:-------|
@@ -84,6 +84,9 @@ Model's captain scored 55 points against 49 for the captain actually picked, ove
 |   12 |       2 |        2 | False  |
 |   13 |       8 |        8 | True   |
 |   14 |       6 |        6 | True   |
+|   15 |       6 |        6 | True   |
+|   16 |      13 |       13 | True   |
+|   17 |      12 |       12 | True   |
 
 ## Tuning
 
@@ -92,7 +95,7 @@ New parameters kept: True.
 | Period | Score before | Score after |
 | --- | --- | --- |
 | valid (2025/26 GW25-38) | 0.528 | 0.528 |
-| holdout (2026/27 GW11-14) | 0.492 | 0.492 |
+| holdout (2026/27 GW14-17) | 0.496 | 0.496 |
 
 ## Spread of points around the projection (for the rank-aware objective)
 
