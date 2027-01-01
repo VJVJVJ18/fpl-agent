@@ -182,3 +182,21 @@ paired against v1 per gameweek (1 GW ahead):
 - The residual IC of price seen earlier is already absorbed by v1's other features (minutes, xGI,
   season points); the starting price adds nothing out of sample and is worse this season.
 - Verdict: REJECTED. No new shadow version.
+
+## Sprint 8, 1 Jan 2027: flag-aware minutes after an early-off start (backlog item 4)
+
+Script: `research/sprints/s08_early_off_flags.py` (output `research/out/s08_early_off_flags.csv`).
+Early-off starts (started, under 60 minutes) in GW13-17, FPL flag at the next deadline from the
+collector's snapshots, outcome 60+ minutes the next week, against the live model's logged p60:
+
+| Group | Cases | Played 60+ next week (95% CI) | Live model p60 |
+| --- | --- | --- | --- |
+| All | 75 | 29% (20-40%) | 0.35 |
+| Unflagged | 51 | 41% (29-55%) | 0.33 |
+| Flagged | 24 | 4% (1-20%) | 0.39 |
+
+- The hypothesis (unflagged early-off starters play 60+ about 80% of the time) is rejected: 41%.
+- Side finding: the live model overrates flagged early-off starters (0.39 against 4%, n=24). Same
+  direction as sprint 6: FPL's flag is the strong signal. A fix would touch the live minutes rule,
+  which needs Vuk's agreement; re-test with GW18-22 first (n is small).
+- Verdict: REJECTED (hypothesis); side finding PARKED and merged into the flow-alarm item.
